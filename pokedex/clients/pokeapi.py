@@ -10,21 +10,21 @@ def _nom_fr(names: list, secours: str) -> str:
     return secours
 
 def _type_fr(type_name: str) -> str:
-    response = requests.get(f"{BASE_URL}/type/{type_name}")
+    response = requests.get(f"{BASE_URL}/type/{type_name}", timeout=10)
     if response.status_code != 200:
         return type_name
     return _nom_fr(response.json().get("names", []), type_name)
 
 # Renvoie la fiche normalisée du Pokémon, ou 0 s'il est introuvable
 def get_pokemon_from_api(number: int):
-    response = requests.get(f"{BASE_URL}/pokemon/{number}")
+    response = requests.get(f"{BASE_URL}/pokemon/{number}", timeout=10)
     if response.status_code != 200:
         return 0
     donnees = response.json()
 
     name_fr = donnees["name"]
     evolves_from_number = 0
-    response = requests.get(f"{BASE_URL}/pokemon-species/{number}")
+    response = requests.get(f"{BASE_URL}/pokemon-species/{number}", timeout=10)
     if response.status_code == 200:
         espece = response.json()
         name_fr = _nom_fr(espece.get("names", []), donnees["name"])

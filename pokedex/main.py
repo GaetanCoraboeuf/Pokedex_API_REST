@@ -6,7 +6,7 @@
 # depandances
 import requests
 import json
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from schemas.pokemon import Pokemon
 from db.database import get_connection
 from repositories.pokemon_repository import get_pokemon_by_number, save_pokemon

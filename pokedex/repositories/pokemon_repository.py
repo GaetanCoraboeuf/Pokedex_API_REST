@@ -27,3 +27,26 @@ def save_pokemon(db, pokemon: dict):
         
     )
     db.commit()
+    
+# Insère le Pokémon, ou le remplace s'il a déjà été scanné
+def save_pokemon_traduction(db, pokemon_traduction: dict):
+    last_id = db.execute("SELECT MAX(id) FROM pokemon_types").fetchone()[0]
+    if last_id is None:
+        last_id = 0
+    db.execute(
+        "INSERT OR REPLACE INTO pokemon_types (id, name, name_fr) VALUES (?, ?, ?)",
+        (
+            last_id + 1,
+            pokemon_traduction["name"],
+            pokemon_traduction["name_fr"],
+        ),   
+    )
+    db.commit()
+
+# Renvoie le Pokémon sous forme de dict (format du schéma Pokemon), ou None s'il n'est pas en base
+def get_pokemon_traduction(db, type_pokemon_traduction: str):
+    row = db.execute("SELECT * FROM pokemon_types WHERE name = ?", (type_pokemon_traduction,)).fetchone()
+    if row is None:
+        return None
+    pokemon_traduction = dict(row)
+    return pokemon_traduction
