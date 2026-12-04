@@ -7,6 +7,10 @@ def services_metier(db,number: int):
         if pokemon is None:
             pokemon_save = get_pokemon_from_api(number)
             if pokemon_save != 0:
+                #traduire les types du Pokémon
+                for type_pokemon in pokemon_save["type"]:
+                    services_metier_traduction(db, type_pokemon)
+                #enregistre le Pokémon dans la base de données
                 save_pokemon(db, pokemon_save)
     finally:
         db.close()

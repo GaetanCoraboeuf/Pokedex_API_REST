@@ -39,7 +39,7 @@ def get_pokemon_from_api(number: int):
         "number": donnees["id"],
         "name": donnees["name"],
         "name_fr": name_fr,
-        "type": [_type_fr(t["type"]["name"]) for t in donnees["types"]],
+        "type": [(t["type"]["name"]) for t in donnees["types"]],
         "image_url": donnees["sprites"]["front_default"],
         "height": donnees["height"],
         "weight": donnees["weight"],
