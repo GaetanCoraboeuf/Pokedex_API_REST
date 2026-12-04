@@ -50,3 +50,9 @@ def get_pokemon_traduction(db, type_pokemon_traduction: str):
         return None
     pokemon_traduction = dict(row)
     return pokemon_traduction
+
+def get_all_pokemons(db):
+    pokemons = db.execute("SELECT * FROM pokemon").fetchall()
+    return [dict(pokemon) for pokemon in pokemons]
+    
+    

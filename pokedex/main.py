@@ -9,7 +9,7 @@ import json
 from fastapi import FastAPI, HTTPException
 from schemas.pokemon import Pokemon
 from db.database import get_connection
-from repositories.pokemon_repository import get_pokemon_by_number, save_pokemon
+from repositories.pokemon_repository import get_pokemon_by_number, save_pokemon, save_pokemon_traduction, get_pokemon_traduction, get_all_pokemons
 from clients.pokeapi import get_pokemon_from_api
 from services.pokemon_services import services_metier
 # depends:db  
@@ -28,6 +28,12 @@ def main():
 def health_check():
     return {"status": "ok"}
 
+# Route GET pour récupérer tout les noms des Pokémons dans la base de données
+@app.get("/pokemons/")
+def get_all_db_pokemons():
+    db = get_connection()
+    all_pokemons = get_all_pokemons(db)
+    return all_pokemons
 
 # Route GET pour récupérer les informations d'un Pokémon par son numéro
 @app.get("/pokemons/{number}", response_model=Pokemon)
