@@ -12,9 +12,12 @@ def services_metier(db,number: int):
                     services_metier_traduction(db, type_pokemon)
                 #enregistre le Pokémon dans la base de données
                 save_pokemon(db, pokemon_save)
+                pokemon = pokemon_save
+    except :
+        return 0
     finally:
         db.close()
-    return 1
+    return pokemon
 
 
 def services_metier_traduction(db, type_pokemon_traduction: str):

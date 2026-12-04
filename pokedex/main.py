@@ -32,21 +32,9 @@ def health_check():
 # Route GET pour récupérer les informations d'un Pokémon par son numéro
 @app.get("/pokemons/{number}", response_model=Pokemon)
 def get_pokemon(number: int):
-    url = f"https://pokeapi.co/api/v2/pokemon/{number}"
-    response = requests.get(url)
-    if response.status_code == 200:
-        donnees = response.json()
-        donnees_pokemon = {
-            "number": donnees["id"],
-            "name": donnees["name"],
-            "name_fr": donnees["species"]["name"],
-            "type": [t["type"]["name"] for t in donnees["types"]],
-            "image_url": donnees["sprites"]["front_default"],
-            "height": donnees["height"],
-            "weight": donnees["weight"],
-            "evolves_from_number": 0,  # À remplir si nécessaire
-        }
-        return donnees_pokemon
+    services = services_metier(get_connection(),number)
+    if services != 0:
+        return services
     else:
         return {"error": "Pokémon non trouvé"}
 
@@ -59,7 +47,7 @@ def get_pokemon_import(number: int):
     #     db = get_connection()
     #     save_pokemon(db, donnees_pokemon)
     #     db.close()
-    if services_metier(db,number):
+    if services_metier(db,number) != 0 :
         return {"message": "Pokémon importé avec succès"}
     else:
         return {"error": "Pokémon non trouvé"}
