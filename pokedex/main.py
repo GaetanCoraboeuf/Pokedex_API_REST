@@ -32,11 +32,11 @@ def health_check():
 # Route GET pour récupérer les informations d'un Pokémon par son numéro
 @app.get("/pokemons/{number}", response_model=Pokemon)
 def get_pokemon(number: int):
-    services = services_metier(get_connection(),number)
-    if services != 0:
-        return services
+    get_pokemon = get_pokemon_by_number(get_connection(), number)
+    if get_pokemon != None:
+        return get_pokemon
     else:
-        return {"error": "Pokémon non trouvé"}
+        raise HTTPException(status_code=404, detail="Pokémon non trouvé")
 
 # Route GET pour récupérer les informations d'un Pokémon par son numéro
 @app.get("/pokemons/{number}/scan")
@@ -47,8 +47,9 @@ def get_pokemon_import(number: int):
     #     db = get_connection()
     #     save_pokemon(db, donnees_pokemon)
     #     db.close()
-    if services_metier(db,number) != 0 :
-        return {"message": "Pokémon importé avec succès"}
+    services = services_metier(db,number)
+    if services != 0 :
+        return {"message": "Pokémon importé avec succès : " + str(services)}
     else:
-        return {"error": "Pokémon non trouvé"}
+        raise HTTPException(status_code=404, detail="Pokémon non trouvé")
     

@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS pokemon (
     height INTEGER NOT NULL,
     weight INTEGER NOT NULL,
     evolves_from_number INTEGER
-)
+);
+""")
+cursor.execute("""
 CREATE TABLE IF NOT EXISTS pokemon_types (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
